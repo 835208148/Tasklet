@@ -152,6 +152,8 @@ class Regression
                 Click("Mini"); Check(!desk.Main.IsVisible,"collapse");
                 var mini=app.Windows.OfType<Window>().Single(w=>w.IsVisible);
                 Render(mini,"mini");
+                Check(store.Data.Items.Any(item=>!item.Done) && ((Grid)mini.Content).Children.Count==1,
+                    "only the mascot is visible with pending tasks");
                 Check(Desc<Image>(mini).Single().Source!=null,"original mini icon");
                 desk.Restore();
                 Click("Hide"); Check(!desk.Main.IsVisible,"tray"); desk.Restore(); Check(desk.Main.IsVisible,"restore");

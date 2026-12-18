@@ -2,7 +2,7 @@
 
 Tasklet 是一款 Windows 桌面待办工具，支持截止时间、备注、拖动排序、完成历史、CSV 导出和撤销。窗口可置顶、收起为悬浮图标，也可以隐藏到托盘。任务只保存在本机。
 
-**当前版本 2.2.1** · Windows 10 / 11 x64 · .NET Framework 4.8
+**当前版本 2.2.2** · Windows 10 / 11 x64 · .NET Framework 4.8
 
 [安装、使用和数据恢复](src/README.md) · [报告问题](https://github.com/835208148/Tasklet/issues)
 
@@ -31,7 +31,7 @@ wix extension add --global WixToolset.UI.wixext/6.0.2
 .\src\package.ps1 -Executable .\dist\Tasklet.exe
 ~~~
 
-安装包输出到 `dist\Tasklet-Setup-2.2.1-x64.msi`。构建目录和发布文件由 Git 忽略。
+安装包输出到 `dist\Tasklet-Setup-2.2.2-x64.msi`。构建目录和发布文件由 Git 忽略。
 
 ## 项目结构
 

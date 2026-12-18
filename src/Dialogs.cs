@@ -222,7 +222,7 @@ namespace QingDan
                     Store.Recover(null); modal.Close(); ClearMessage(); Refresh(true);
                 });
             }
-            Heading(p,"Tasklet   2.2.1   ·   仅在本机保存");
+            Heading(p,"Tasklet   2.2.2   ·   仅在本机保存");
             var lastRow=Line(p);
             lastRow.HorizontalAlignment=HorizontalAlignment.Right;
             ActionButton(lastRow,"退出程序",()=>{ modal.Close(); Exit(); });

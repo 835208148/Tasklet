@@ -17,7 +17,7 @@ using Drawing = System.Drawing;
 
 [assembly: AssemblyTitle("Tasklet")]
 [assembly: AssemblyProduct("Tasklet")]
-[assembly: AssemblyVersion("2.2.1.0")]
+[assembly: AssemblyVersion("2.2.2.0")]
 namespace QingDan
 {
     static class Program
@@ -216,14 +216,6 @@ namespace QingDan
                 ToolTip=remaining+" 项待办 · 单击展开，按住拖动" };
             using (var stream = typeof(Desk).Assembly.GetManifestResourceStream("zoro.png"))
                 dot.Children.Add(new Image { Source=BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad) });
-            if (remaining > 0)
-            {
-                var count = Label(remaining > 99 ? "99+" : remaining.ToString(), 10, Brushes.White);
-                count.TextAlignment=TextAlignment.Center;
-                dot.Children.Add(new Border { Child=count, Background=Accent, CornerRadius=new CornerRadius(8),
-                    MinWidth=16, Padding=new Thickness(3,1,3,1), HorizontalAlignment=HorizontalAlignment.Right,
-                    VerticalAlignment=VerticalAlignment.Top });
-            }
             mini = new Window { WindowStyle=WindowStyle.None, AllowsTransparency=true, Background=Brushes.Transparent,
                 ShowInTaskbar=false, Topmost=prefs.Pinned, Width=side, Height=side, Left=Main.Left+Main.Width-side,
                 Top=Main.Top, Content=dot, ResizeMode=ResizeMode.NoResize };
