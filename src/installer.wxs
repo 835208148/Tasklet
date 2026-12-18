@@ -1,0 +1,41 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Tasklet" Manufacturer="Tasklet" Version="$(var.Version)"
+           UpgradeCode="6C0156AD-57BB-476C-A1B0-79D28A5D2310" Scope="perUser">
+    <MajorUpgrade DowngradeErrorMessage="已安装更新版本的 Tasklet。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="AppIcon" SourceFile="$(var.Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="NETFRAMEWORKRELEASE">
+      <RegistrySearch Id="FrameworkRelease" Root="HKLM"
+                      Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full"
+                      Name="Release" Type="raw" Bitness="always64" />
+    </Property>
+    <Launch Condition='Installed OR (NETFRAMEWORKRELEASE AND NETFRAMEWORKRELEASE &gt;= "#528040")'
+            Message="请先安装 .NET Framework 4.8 或更高版本，再安装 Tasklet。" />
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg"
+               Order="99" Condition="NOT Installed AND NOT PATCH" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg"
+               Order="99" />
+    </UI>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Tasklet">
+          <Component Id="Application" Guid="AED1DE89-D313-4883-BBA6-4DBFB206035E">
+            <File Id="TaskletExe" Source="$(var.Executable)" KeyPath="yes" />
+          </Component>
+          <Component Id="AppLinks" Guid="8C9753CF-B260-4FE2-A43F-517735315DCF">
+            <Shortcut Id="StartMenuLink" Directory="ProgramMenuFolder" Name="Tasklet"
+                      Target="[#TaskletExe]" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+            <Shortcut Id="DesktopLink" Directory="DesktopFolder" Name="Tasklet"
+                      Target="[#TaskletExe]" WorkingDirectory="INSTALLFOLDER" Icon="AppIcon" />
+            <RegistryValue Root="HKCU" Key="Software\Tasklet" Name="InstallDir"
+                           Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+  </Package>
+</Wix>
